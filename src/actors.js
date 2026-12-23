@@ -1,0 +1,22 @@
+// V6 at 30 fps. Labels use original spelling and one-based start frames.
+LWM.actors = [
+  {"role": "player", "key": "mercenary", "name": "Mercenary", "clip": "Mercenary", "baseHP": 10, "moves": ["Power fist", "Uppercut", "Pistol"], "symbol": 1269, "frames": 215, "labels": [["default", 1], ["push", 15], ["hurt", 39], ["walk", 52], ["heavy", 78], ["JUMP", 121], ["die", 137]]},
+  {"role": "player", "key": "rayCallaway", "name": "Ray Callaway", "clip": "RayCallaway", "baseHP": 10, "moves": ["Shove", "Knife", "Pistol"], "symbol": 1116, "frames": 212, "labels": [["default", 1], ["hurt", 22], ["walk", 39], ["light", 63], ["heavy", 97], ["jump", 125], ["die", 141]]},
+  {"role": "player", "key": "bigLoser", "name": "Big Loser", "clip": "BigLoser", "baseHP": 10, "moves": ["Strike", "Strike", "Laser"], "symbol": 1655, "frames": 162, "labels": [["stand", 1], ["walk", 22], ["attack", 46], ["jump", 75], ["hurt", 91], ["die", 103]]},
+  {"role": "player", "key": "bigBrother", "name": "Big Brother", "clip": "BigBrother", "baseHP": 10, "moves": ["Slash", "Heavy slash", "Spin"], "symbol": 607, "frames": 172, "labels": [["stand", 1], ["walk", 17], ["spin", 41], ["attack", 57], ["attack2", 73], ["jump", 97], ["hurt", 113], ["die", 122]]},
+  {"role": "enemy", "key": "zombie", "name": "Zombie", "clip": "Zombie", "baseHP": 10, "symbol": 407, "frames": 242, "labels": [["standing", 1], ["walk", 52], ["attack", 78], ["hurt", 123], ["die", 138]]},
+  {"role": "enemy", "key": "zombieSoldier", "name": "Soldier", "clip": "ZombieSoldier", "baseHP": 20, "symbol": 158, "frames": 257, "labels": [["default", 1], ["walk", 16], ["attack", 43], ["hurt", 102], ["die", 151]]},
+  {"role": "enemy", "key": "zombieHammer", "name": "Hammer", "clip": "ZombieHammer", "baseHP": 25, "symbol": 320, "frames": 153, "labels": [["stand", 1], ["walk", 13], ["attack", 37], ["HURT", 74], ["DIE", 83]]},
+  {"role": "enemy", "key": "zombieKnight", "name": "Knight", "clip": "ZombieKnight", "baseHP": 100, "symbol": 251, "frames": 470, "labels": [["defaut", 1], ["walk", 102], ["attack", 168], ["rush", 212], ["hurt", 340], ["dead", 349]]},
+  {"role": "enemy", "key": "scorpion", "name": "Scorpion", "clip": "Scorpion", "baseHP": 16, "symbol": 1008, "frames": 171, "labels": [["stand", 1], ["walk", 13], ["handattack", 31], ["tailattack", 60], ["hurt", 99], ["die", 112]]},
+  {"role": "enemy", "key": "mantis", "name": "Mantis", "clip": "Mantis", "baseHP": 20, "symbol": 1315, "frames": 171, "labels": [["stand", 1], ["walk", 19], ["attack", 55], ["hurt", 85], ["die", 96]]},
+  {"role": "enemy", "key": "queen", "name": "Queen", "clip": "Queen", "baseHP": 70, "symbol": 1184, "frames": 217, "labels": [["stand", 1], ["attack", 28], ["throw", 70], ["hurt", 124], ["die", 135]]},
+  {"role": "enemy", "key": "bioMonkey", "name": "Bio Monkey", "clip": "BioMonkey", "baseHP": 8, "symbol": 1557, "frames": 130, "labels": [["stand", 1], ["walk", 18], ["attack", 45], ["hurt", 66], ["die", 77]]},
+  {"role": "enemy", "key": "bioFighter", "name": "Bio Fighter", "clip": "BioFighter", "baseHP": 26, "symbol": 1602, "frames": 167, "labels": [["stand", 1], ["walk", 17], ["attack", 40], ["hurt", 72], ["die", 85]]},
+  {"role": "enemy", "key": "frankenstein", "name": "Frankenstein", "clip": "Frankenstein", "baseHP": 100, "symbol": 1405, "frames": 270, "labels": [["stand", 1], ["walk", 16], ["fist", 40], ["hammer", 81], ["sword", 118], ["hurt", 160], ["defense", 173], ["die", 193]]},
+  {"role": "enemy", "key": "alienFighter", "name": "Alien Fighter", "clip": "AlienFighter", "baseHP": 15, "symbol": 87, "frames": 105, "labels": [["stand", 1], ["walk", 17], ["stand", 37], ["hurt", 58], ["die", 66]]},
+  {"role": "enemy", "key": "mercenary", "name": "Enemy Merc", "clip": "EMercenary", "baseHP": 80, "symbol": 1491, "frames": 250, "labels": [["default", 1], ["push", 15], ["hurt", 39], ["walk", 52], ["heavy", 78], ["JUMP", 121], ["die", 137]]},
+  {"role": "enemy", "key": "john", "name": "John", "clip": "John", "baseHP": 50, "symbol": 721, "frames": 136, "labels": [["stand", 1], ["walk", 19], ["attack", 40], ["hurt", 83], ["die", 91]]},
+  {"role": "enemy", "key": "james", "name": "James", "clip": "James", "baseHP": 50, "symbol": 830, "frames": 136, "labels": [["stand", 1], ["walk", 19], ["attack", 40], ["hurt", 83], ["die", 91]]},
+  {"role": "enemy", "key": "brant", "name": "Brant", "clip": "Brant", "baseHP": 50, "symbol": 941, "frames": 136, "labels": [["stand", 1], ["walk", 19], ["attack", 40], ["hurt", 83], ["die", 91]]}
+];

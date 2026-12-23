@@ -1,0 +1,47 @@
+.edit-tools,.editor-bottom,.tabs,.wave-top,.adjust,.settings,.arena,.slot,.slot button:first-child{display:flex;align-items:center}
+.edit-tools{position:absolute;right:14cqw;top:3.1cqw;gap:1cqw}
+.edit-tools .btn,.tabs .btn,.slot .btn{padding:.85cqw 1.25cqw;font-size:1.63cqw}
+.workbench{position:absolute;inset:10.6cqw 4.8cqw 9.2cqw;display:grid;grid-template-columns:53% 44%;gap:3%}
+.roster,.builder{min-width:0}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);grid-auto-rows:10.3cqw;gap:.75cqw;margin-top:1cqw}
+.unit,.sequence button{position:relative;background:linear-gradient(140deg,#444552,#272735);box-shadow:.14cqw .2cqw #080913;border:.14cqw solid #525365}
+.unit img{position:absolute;top:.38cqw;height:7.4cqw;width:90%;object-fit:contain;object-position:center bottom;filter:drop-shadow(.16cqw .2cqw .12cqw #08081388);transition:scale .2s}
+.unit span{position:absolute;bottom:0;left:0;width:100%;line-height:2.1cqw;background:#151622;font-size:1.1cqw;font-weight:600}
+.unit .icon{position:absolute;right:.24cqw;top:.24cqw;font-size:1.1cqw;color:var(--paper);opacity:.56}
+.unit:hover,.sequence button:hover,.sequence button[aria-pressed=true]{border-color:var(--gold);background:#735431;color:var(--gold)}
+.unit:hover img{scale:1.07}
+.unit:hover .icon{opacity:1;color:var(--gold)}
+.builder{display:flex;flex-direction:column;gap:1.25cqw;background:#0f101b99;padding:1.2cqw 1.5cqw;box-shadow:.27cqw .37cqw #080913}
+#mission-name{display:block;width:100%;background:#2a2b37;padding:.7cqw 1cqw;font-weight:700;font-size:1.8cqw;border-bottom:.16cqw solid #747382;user-select:text}
+.settings{justify-content:space-between;gap:1.25cqw}
+.arena{justify-content:space-between;flex:1;overflow:hidden;height:5.6cqw;background-size:cover;background-position:center;border:.14cqw solid #515260}
+.arena strong{font-size:1.8cqw;text-shadow:.18cqw .19cqw #060812;letter-spacing:.035em}
+.settings label{font-size:1cqw;text-transform:uppercase;color:var(--pale);letter-spacing:.05em;text-align:center;font-weight:bold}
+.settings span{display:block;color:var(--paper);font-size:1.5cqw}
+#hp{font-size:1.6cqw;width:6.9cqw;font-weight:bold;background:#282935;text-align:center;padding:.35cqw .2cqw .3cqw .55cqw;margin-top:.44cqw;user-select:text}
+.builder .tool{min-width:2.65cqw;height:2.65cqw;font-size:1.35cqw;background:#30323e}
+.arena .tool{transform:none;height:100%;background:#0a0c1866;border:0;box-shadow:none}
+.builder .tool:enabled:hover{background:var(--gold);color:var(--ink)}
+.wave-top,.adjust{gap:.7cqw}
+.wave-top h2,.adjust span{margin-right:auto}
+.wave-top h2{font-size:1.86cqw}
+.adjust span{font-weight:500;font-size:1.25cqw;color:#cac9cc}
+.sequence{display:flex;align-content:flex-start;flex-wrap:wrap;gap:.46cqw;padding:.6cqw;height:12.9cqw;overflow-y:auto;background:#0a0b11;scrollbar-width:thin;scrollbar-color:#797987 #131421}
+.sequence p{margin:auto;color:#b9b8c1;font-size:1.4cqw;line-height:10.4cqw}
+.sequence button{flex:none;width:4.5cqw;height:5.3cqw;background:#272a38}
+.sequence .pose{width:95%;height:95%;object-fit:contain}
+.sequence button span{position:absolute;top:0;left:0;font:600 1cqw var(--body);background:#080a14cc;padding:.1cqw .25cqw}
+.editor-bottom{position:absolute;left:4.8cqw;bottom:2.2cqw;right:4.8cqw;gap:1.5cqw;align-items:stretch}
+.editor-bottom>div{align-self:center;font-size:1.42cqw;color:#d4d1dd;font-weight:550;margin-right:auto}
+.tabs{position:absolute;top:10.2cqw;left:5cqw;gap:1.2cqw}
+.shelf{position:absolute;inset:15.3cqw 4.9cqw 6cqw;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:6.8cqw;gap:.9cqw;overflow-y:auto;scrollbar-color:var(--gold) #0d0e15;padding:.24cqw 1cqw .5cqw .25cqw}
+.slot{background:#292a38;border:.15cqw solid #4a4b5d;min-width:0}
+.slot:hover{background:#37384a;border-color:var(--gold)}
+.slot button:first-child{flex:1;text-align:left;font-size:1.13cqw;color:#c7c6cc;gap:1.5cqw;justify-content:flex-start;min-width:0;height:100%;padding:0 1.2cqw}
+.slot button>span{max-width:74%}
+.slot strong{font-size:1.65cqw;color:var(--paper);display:inline-block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slot img{width:5.3cqw;height:80%;object-fit:contain}
+.slot button .icon{margin-left:auto;font-size:1.45cqw;color:var(--gold)}
+.slot button:last-child:not(:first-child){margin-right:1cqw}
+.slot .tool:hover .icon{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}

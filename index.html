@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100f18">
+<title>Losers’ World • Merc</title>
+<link rel="icon" href="art/mercenary.webp">
+<link rel="stylesheet" href="src/game.css">
+<link rel="stylesheet" href="src/editor.css">
+</head>
+<body>
+<main id="game">
+  <div id="stage" hidden></div>
+  <div id="frame">
+    <canvas id="print" width="1920" height="1080"></canvas>
+    <div id="screen"></div>
+    <nav id="tools" aria-label="Settings"></nav>
+    <div id="toast" role="status"></div>
+  </div>
+</main>
+<input id="file" type="file" accept=".txt,text/plain" hidden>
+<noscript>Enable JavaScript to play Losers’ World.</noscript>
+<script src="game/core.js"></script>
+<script src="game/balance.js"></script>
+<script src="game/animation.js"></script>
+<script src="game/actors.js"></script>
+<script src="game/items.js"></script>
+<script src="game/fighters.js"></script>
+<script src="game/knights.js"></script>
+<script src="game/hive.js"></script>
+<script src="game/laboratory.js"></script>
+<script src="game/ship.js"></script>
+<script src="game/court.js"></script>
+<script src="game/assets.js"></script>
+<script src="game/world.js"></script>
+<script src="game/draw.js"></script>
+<script src="game/play.js"></script>
+<script src="missions/library.js"></script>
+<script src="missions/story.js"></script>
+<script src="src/actors.js"></script>
+<script src="src/data.js"></script>
+<script src="src/graphics.js"></script>
+<script src="src/editor.js"></script>
+<script src="src/game.js"></script>
+</body>
+</html>

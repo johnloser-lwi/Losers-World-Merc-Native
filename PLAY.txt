@@ -1,0 +1,21 @@
+LOSERS’ WORLD • MERC
+Native HTML edition
+
+Open index.html in a current desktop browser with the full folder extracted.
+A website can serve this same folder at any path. Keep the files together.
+
+A and D move left and right. W jumps. J is the light attack and I is the heavy attack.
+Tap Space to fire on release. Big Brother spins while Space is held and recharges when released.
+Esc, Tab and P pause or resume. The game pauses when its window loses focus.
+
+In Story Mode, defeat each wave. Hold D to explore the arena. Check both ends for opponents.
+Start with Zombie Night in the forest. Clear the prologue to open The Knights.
+Finish Alien Ship to unlock Three Gods. Full health without medicine earns rank S.
+
+Custom Mode lets you build waves, choose a stage, change enemy health and replay V6 missions.
+Export a mission as a text file to move it between browsers. Progress and drafts are saved in
+the current browser profile when storage is available. Opening from another path or website
+can use a separate save.
+
+The distant layers in the forest and on the ship scroll more slowly. The system preference
+for reduced motion keeps them aligned with the floor.
