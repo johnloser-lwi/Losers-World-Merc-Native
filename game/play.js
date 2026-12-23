@@ -66,7 +66,10 @@
     if (!active || active.paused || event.altKey || event.ctrlKey || event.metaKey) return;
     if (active.game.input.change(event.code, event.type === 'keydown')) event.preventDefault();
   }
+  function press(code, down) {
+    if (active && !active.paused) active.game.input.change(code, down);
+  }
   window.addEventListener('keydown', input);
   window.addEventListener('keyup', input);
-  Object.assign(LWM, {play, pause, resume, stop, volume: value => mixer.volume(value)});
+  Object.assign(LWM, {play, pause, resume, stop, press, volume: value => mixer.volume(value)});
 })();

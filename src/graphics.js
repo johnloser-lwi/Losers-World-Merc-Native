@@ -22,6 +22,7 @@
     download:'M10 2h4v7h5l-7 8-7-8h5zM2 15h4v4h12v-4h4v7H2z',
     star:'M12 0l3 8 9 1-7 6 2 9-7-5-7 5 2-9-7-6 9-1z',
     pause:'M5 2h5v20H5zm9 0h5v20h-5z',
+    pad:'M5 5h14l4 14h-5l-3-4H9l-3 4H1zM7 7v2H5v2h2v2h2v-2h2V9H9V7zm8 2v3h3V9z',
     library:'M1 3h5v18H1zm7 0h5v18H8zm6 1 5-1 4 17-5 1z',
     left:'M19 2h-6L4 12l9 10h6l-9-10z'
   };

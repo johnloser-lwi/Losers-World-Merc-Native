@@ -1,0 +1,25 @@
+/* On-screen controls sit over the whole window, so wide phones use the bars beside the stage. */
+#touch{--size:clamp(52px,17vmin,96px);position:absolute;inset:0;z-index:5;pointer-events:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#touch button,.touch-move{pointer-events:auto;touch-action:none;-webkit-tap-highlight-color:transparent}
+#touch button,.touch-move span{display:flex;align-items:center;justify-content:center;color:var(--paper);background:#10111b8c;border:2px solid #fff5dc70;transition:none}
+#touch button:active{transform:none}
+#touch .down{color:var(--ink);background:#ffca37d9;border-color:var(--gold)}
+.touch-pause{position:absolute;top:12px;right:12px;width:44px;height:44px;font-size:18px}
+.touch-move{position:absolute;left:14px;bottom:16px;display:flex;gap:6px}
+.touch-move span{width:calc(var(--size)*1.12);height:calc(var(--size)*1.12);font-size:calc(var(--size)*.42)}
+.touch-actions{position:absolute;right:14px;bottom:16px;display:grid;grid-template-columns:repeat(2,var(--size));gap:10px}
+.touch-actions button{width:var(--size);height:var(--size);border-radius:50%;font:400 calc(var(--size)*.27)/1 var(--head);letter-spacing:.04em;text-transform:uppercase}
+#stage{touch-action:none}
+#turn{display:none}
+.touch #tools .tool[data-do=touch]{background:var(--gold);color:var(--ink)}
+.touch .hint{display:none}
+/* A third setting needs room beside the editor buttons. */
+#frame:has(.tool[data-do=touch]):has(.tool[data-do=full]) .edit-tools{right:18.6cqw}
+@supports (height:100dvh){
+  #game{height:100dvh}
+  #stage,#frame{width:min(100vw,177.77778dvh)}
+}
+@media (orientation:portrait){
+  .touch #turn{display:block;position:absolute;top:calc(50% + 28.125vw + 20px);left:0;right:0;text-align:center;font-size:15px;color:var(--pale)}
+  .touch:has(#touch:not([hidden])) #turn{display:none}
+}

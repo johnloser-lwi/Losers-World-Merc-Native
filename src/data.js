@@ -52,7 +52,7 @@
   const presets=Object.entries(LWM.library).map(([id,txt])=>({...parse(txt,pretty(id)), source:id}));
   const key='lwm.edition.v1';
   function load() {
-    const fallback={hero:'mercenary',sound:true,clears:{},custom:[],draft:null};
+    const fallback={hero:'mercenary',sound:true,touch:null,clears:{},custom:[],draft:null};
     try {
       const saved=JSON.parse(localStorage.getItem(key));
       if(!saved || !Object.hasOwn(heroes,saved.hero)) return fallback;

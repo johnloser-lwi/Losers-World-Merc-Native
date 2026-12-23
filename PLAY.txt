@@ -8,6 +8,9 @@ A and D move left and right. W jumps. J is the light attack and I is the heavy a
 Tap Space to fire on release. Big Brother spins while Space is held and recharges when released.
 Esc, Tab and P pause or resume. The game pauses when its window loses focus.
 
+Phones and tablets show on-screen controls during a fight. The gamepad button in the top right
+of any menu turns them on or off.
+
 In Story Mode, defeat each wave. Hold D to explore the arena. Check both ends for opponents.
 Start with Zombie Night in the forest. Clear the prologue to open The Knights.
 Finish Alien Ship to unlock Three Gods. Full health without medicine earns rank S.

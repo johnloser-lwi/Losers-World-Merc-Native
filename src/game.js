@@ -1,6 +1,6 @@
 'use strict';
 (() => {
-  const {icon,esc,button,small,pose,heroes,cast,chapters,scenes,number,profile,unlockCount}=LWM;
+  const {icon,esc,button,small,pose,heroes,cast,chapters,scenes,number,profile,unlockCount,touch}=LWM;
   const get=id=>document.getElementById(id);
   const screen=get('screen'), frame=get('frame'), stage=get('stage'), tools=get('tools');
   const mainChapters=chapters.filter(m=>!m.secret);
@@ -37,7 +37,8 @@
   function renderTools() {
     const full=document.fullscreenElement;
     tools.innerHTML=small('sound',profile.sound?'sound':'mute',profile.sound?'Mute sound':'Enable sound')+
-      small('full',full?'exit':'full',full?'Exit fullscreen':'Fullscreen');
+      (touch.capable?small('touch','pad',touch.enabled()?'Turn off touch controls':'Turn on touch controls'):'')+
+      (document.fullscreenEnabled?small('full',full?'exit':'full',full?'Exit fullscreen':'Fullscreen'):'');
   }
   function header(title,back='back',eyebrow='') {
     return '<header>'+small(back,'back','Back')+'<h1>'+esc(title)+'</h1>'+(eyebrow?'<span class="eyebrow">'+esc(eyebrow)+'</span>':'')+'</header>';
@@ -50,6 +51,7 @@
     LWM.menuTexture(!frame.hidden);
     tools.hidden=['fight','loading'].includes(page);
     stage.hidden=!['fight','paused','loading'].includes(page) && !(page==='guide' && beforeGuide==='paused');
+    touch.show(page==='fight');
     if(!frame.hidden) renderTools();
     get('toast').classList.remove('on');
   }
@@ -95,11 +97,12 @@
   const keys=(name,move)=>'<span><kbd>'+name+'</kbd> '+move+'</span>';
   function controls(hero,short=false) {
     const [,light,heavy,special]=heroes[hero];
+    if(touch.enabled()) return '<div class="keys">'+keys('Light',light)+keys('Heavy',heavy)+keys(hero==='bigBrother'?'Spin':'Shoot',special)+'</div>';
     return '<div class="keys">'+keys('A / D','Move')+keys('W','Jump')+keys('J',light)+keys('I',heavy)+keys('Space',special)+(short?'':keys('Tab','Pause'))+'</div>';
   }
   function pick(m) {
     mission=m;
-    const hero=profile.hero;
+    const hero=profile.hero, right=touch.enabled()?'the right arrow':'D';
     paint('pick',header('Choose Fighter','back',mission.name)+`
       <div class="fighters">${Object.entries(heroes).map(([id,[name]])=>`
       <button class="comic fighter ${hero===id?'chosen':''}" aria-pressed="${hero===id}" data-do="hero:${id}">
@@ -107,15 +110,15 @@
         ${hero===id?'<span class="badge">'+icon('check')+'</span>':''}</div></button>`).join('')}</div>
       <div class="brief"><div><h2>${esc(scenes[m.scene])} &nbsp; <em>//</em> &nbsp; ${m.waves.length} ${m.waves.length===1?'wave':'waves'} &nbsp; <em>//</em> &nbsp; ${m.waves.flat().length} opponents</h2>
       ${controls(hero)}</div>${button('launch','Start Mission','play','primary')}</div>
-      <div class="bottom-note">${m.prologue?'Hold D to head into the forest. Use J and I when the zombies get close.':'Hold D to find the first enemies. Check both ends of the arena between waves.'}</div>`);
+      <div class="bottom-note">${m.prologue?`Hold ${right} to head into the forest. Use ${touch.enabled()?'Light and Heavy':'J and I'} when the zombies get close.`:`Hold ${right} to find the first enemies. Check both ends of the arena between waves.`}</div>`);
   }
   function guide(from) {
     beforeGuide=from;
     paint('guide',header('How to Play')+`
       <div class="manual">
       <div><h2>Clear every wave</h2><p>Move along the arena to find your targets. Check behind you when the next wave arrives. Pick up ammo and medicine to stay in the fight.</p>
-      <div class="commands">${keys('A / D','Move left or right')+keys('W','Jump')+keys('J','Light attack')+keys('I','Heavy attack')+keys('Space','Tap to shoot')+keys('Tab / Esc','Pause or resume')}</div>
-      <p>Big Brother uses a spinning dash in place of a gun. Hold Space to spin, then release to recharge.</p></div>
+      <div class="commands">${touch.enabled()?keys('Arrows','Move left or right')+keys('Jump','Jump')+keys('Light','Light attack')+keys('Heavy','Heavy attack')+keys('Shoot','Tap to shoot')+keys('Pause','Top right corner'):keys('A / D','Move left or right')+keys('W','Jump')+keys('J','Light attack')+keys('I','Heavy attack')+keys('Space','Tap to shoot')+keys('Tab / Esc','Pause or resume')}</div>
+      <p>Big Brother uses a spinning dash in place of a gun. Hold ${touch.enabled()?'Spin':'Space'} to spin, then release to recharge.</p></div>
       <div class="tips">${pose(cast(profile.hero))}<h2>Rank S</h2><p>Finish at full health without using medicine for the highest rank.</p></div>
       </div>`);
   }
@@ -201,6 +204,12 @@
     if(name==='sound'){
       profile.sound=!profile.sound;LWM.volume(volume());renderTools();save();cue('tick');return;
     }
+    if(name==='touch'){
+      profile.touch=!touch.enabled();touch.show(false);save();cue('tick');
+      // These pages name the controls, so print them again.
+      if(page==='pick')pick(mission);else if(page==='guide')guide(beforeGuide);else renderTools();
+      notify('Touch controls '+(profile.touch?'on.':'off.'));return;
+    }
     cue(name==='back'||name==='home'?'back':name==='launch'?'go':'select');
     switch(name) {
       case 'full': (document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>notify('Press F11 to enter fullscreen.'));break;
@@ -224,6 +233,7 @@
     const target=e.target.closest('button[data-do]');
     if(target && !target.disabled)act(target.dataset.do);
   });
+  touch.pauseButton.addEventListener('click',pause);
   frame.addEventListener('pointerover',e=>{
     const el=e.target.closest('.mode');
     if(!el || el.classList.contains('selected')) return;
