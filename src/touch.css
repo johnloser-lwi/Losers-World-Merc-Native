@@ -17,7 +17,6 @@
 #frame:has(.tool[data-do=touch]):has(.tool[data-do=full]) .edit-tools{right:18.6cqw}
 @supports (height:100dvh){
   #game{height:100dvh}
-  #stage,#frame{width:min(100vw,177.77778dvh)}
 }
 @media (orientation:portrait){
   .touch #turn{display:block;position:absolute;top:calc(50% + 28.125vw + 20px);left:0;right:0;text-align:center;font-size:15px;color:var(--pale)}

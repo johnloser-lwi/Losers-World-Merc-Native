@@ -61,6 +61,12 @@
       print.width=1920;print.height=1080;texture();
     }
   }
+  // Every page is laid out at 1920 × 1080. Only the finished picture is scaled to the window,
+  // so text and spacing cannot shift between screens.
+  const game=document.getElementById('game');
+  const fit=()=>game.style.setProperty('--fit',Math.min(game.clientWidth/1920,game.clientHeight/1080));
+  new ResizeObserver(fit).observe(game);
+  fit();
   texture();
   Object.assign(LWM,{icon,esc,small,button,pose,cover,menuTexture});
 })();

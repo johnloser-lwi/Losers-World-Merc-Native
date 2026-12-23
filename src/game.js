@@ -12,8 +12,8 @@
   function cue(type) {
     if(!profile.sound || !window.AudioContext) return;
     try {
-      sound??=new AudioContext();
-      if(sound.state==='suspended') sound.resume();
+      if(!sound){Speaker.media(true);sound=Speaker.open();}
+      if(sound.state!=='running') sound.resume().catch(()=>{});
       const seq=({won:[392,494,587,784],lost:[220,185,110],go:[155,235,310],tick:[370],back:[210,150]})[type]||[247,370];
       seq.forEach((freq,i)=>{
         const o=sound.createOscillator(),g=sound.createGain(),t=sound.currentTime+i*(type==='won'||type==='lost'?.11:.055);
@@ -236,7 +236,7 @@
   touch.pauseButton.addEventListener('click',pause);
   frame.addEventListener('pointerover',e=>{
     const el=e.target.closest('.mode');
-    if(!el || el.classList.contains('selected')) return;
+    if(e.pointerType==='touch' || !el || el.classList.contains('selected')) return;
     screen.querySelector('.selected')?.classList.remove('selected');
     el.classList.add('selected');cue('tick');
   });

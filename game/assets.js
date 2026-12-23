@@ -73,15 +73,39 @@ const Assets = (() => {
   return { load, arena, bank, bytes };
 })();
 
+// Phones add two rules that computers do not have.
+// iPhones mute Web Audio with the ring/silent switch unless the page asks for media playback.
+// A phone can also hold or interrupt sound outside a tap, so each tap wakes whatever should be playing.
+const Speaker = {
+  outputs: [],
+  media(on) {
+    if (navigator.audioSession) navigator.audioSession.type = on ? 'playback' : 'ambient';
+  },
+  open(wanted = () => true) {
+    const context = new AudioContext();
+    this.outputs.push({context, wanted});
+    return context;
+  },
+  wake() {
+    for (const {context, wanted} of this.outputs) {
+      if (context.state !== 'running' && wanted()) context.resume().catch(() => {});
+    }
+  }
+};
+for (const type of ['touchend','click','keydown']) {
+  window.addEventListener(type, () => Speaker.wake(), {capture: true, passive: true});
+}
+
 // The cleaned mono masters are decoded once, at their original sample rates.
 class Mixer {
   channels = new Map();
   active = new Set();
   started = new Set();
+  playing = false;
   async prepare(level) {
     if (!window.AudioContext) return;
     if (!this.context) {
-      this.context = new AudioContext();
+      this.context = Speaker.open(() => this.playing);
       this.master = this.context.createGain();
       this.master.connect(this.context.destination);
     }
@@ -100,6 +124,7 @@ class Mixer {
   }
   tick() { this.started.clear(); }
   volume(level) {
+    Speaker.media(level > 0);
     if (this.master) this.master.gain.setTargetAtTime(level * .55, this.context.currentTime, .01);
   }
   PlaySound(id) {
@@ -122,8 +147,8 @@ class Mixer {
     this.channels.delete(id);
     this.started.delete(id);
   }
-  pause() { this.context?.suspend(); }
-  resume() { this.context?.resume(); }
+  pause() { this.playing = false; this.context?.suspend(); }
+  resume() { this.playing = true; this.context?.resume().catch(() => {}); }
   stop() {
     for (const voice of this.active) voice.stop();
     this.active.clear();

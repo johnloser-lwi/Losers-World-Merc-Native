@@ -1,11 +1,14 @@
+@font-face{font-family:"Merc Head";src:url(../art/fonts/Anton-Regular.ttf);size-adjust:92%;font-display:block}
 :root{
   color-scheme:dark;--paper:#fff5dc;--gold:#ffca37;--red:#fa4939;--ink:#0a0b11;--pale:#c5c4c6;
-  --head:Impact,Haettenschweiler,"Arial Narrow",sans-serif;
+  --head:Impact,"Merc Head",sans-serif;
   --body:"Bahnschrift","Segoe UI",Arial,sans-serif;
 }
 *{box-sizing:border-box}
 html,body,#game{margin:0;width:100%;height:100%;overflow:hidden}
-body{background:#080910;color:var(--paper);font:500 16px var(--body);user-select:none}
+html{-webkit-text-size-adjust:none;text-size-adjust:none;touch-action:pan-y;overscroll-behavior:none}
+body{background:#080910;color:var(--paper);font:500 16px var(--body);-webkit-user-select:none;user-select:none}
+input{-webkit-user-select:text;user-select:text}
 button,input{font:inherit;color:inherit;border:none;border-radius:0;outline:none}
 [hidden]{display:none!important}
 button{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;background:none;padding:0;transition:transform .14s,color .14s,background-color .14s,filter .14s}
@@ -20,8 +23,8 @@ h2{font-size:2.05cqw;letter-spacing:.045em;color:var(--gold)}
 em{color:var(--red);font-style:normal}
 p{font-size:1.48cqw;line-height:1.4;font-weight:400;color:#f4efea}
 .icon{display:block;width:1em;height:1em;flex-shrink:0}
-#game{position:relative;display:grid;place-items:center}
-#stage,#frame{position:absolute;width:min(100vw,177.77778vh);aspect-ratio:16/9;overflow:hidden;container-type:inline-size}
+#game{position:relative}
+#stage,#frame{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%) scale(var(--fit,0));overflow:hidden;container-type:inline-size}
 #stage{background:black}
 #stage canvas{cursor:none;display:block;height:100%;width:100%;outline:none}
 #frame{isolation:isolate;background:radial-gradient(ellipse at 76% 3%,#38364600 0%,#121320 64%,#101119),linear-gradient(140deg,#292936,#161621)}
